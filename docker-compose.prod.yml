@@ -27,8 +27,8 @@ services:
       WHATSAPP_ENABLED: ${WHATSAPP_ENABLED:-true}
       WHATSAPP_GROUP_JID: ${WHATSAPP_GROUP_JID:-}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?DEEPSEEK_API_KEY is required}
-      AI_MODEL: ${AI_MODEL:-deepseek-v4-flash}
-      AI_REASONING: ${AI_REASONING:-none}
+      AI_MODEL: ${AI_MODEL:-deepseek-flash}
+      AI_REASONING: ${AI_REASONING:-medium}
       AI_CONCURRENCY: ${AI_CONCURRENCY:-5}
     expose:
       - "3000"

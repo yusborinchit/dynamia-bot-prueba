@@ -11,7 +11,9 @@ import { env } from '#/config/env';
 import { HttpError } from '#/lib/http-error';
 import { authRoutes } from '#/modules/auth/routes';
 import { batchRoutes } from '#/modules/batches/routes';
+import { branchRoutes } from '#/modules/branches/routes';
 import { buyerRoutes } from '#/modules/buyers/routes';
+import { messageRoutes } from '#/modules/messages/routes';
 import { orderRoutes } from '#/modules/orders/routes';
 import { productRoutes } from '#/modules/products/routes';
 import type { WhatsappConnection } from '#/modules/whatsapp/connection';
@@ -75,6 +77,8 @@ export async function buildApp(options: { whatsapp: () => WhatsappConnection | n
         protectedApi.addHook('onRequest', authenticate);
         await protectedApi.register(productRoutes, { prefix: '/products' });
         await protectedApi.register(buyerRoutes, { prefix: '/buyers' });
+        await protectedApi.register(branchRoutes, { prefix: '/branches' });
+        await protectedApi.register(messageRoutes, { prefix: '/messages' });
         await protectedApi.register(batchRoutes, { prefix: '/batches' });
         await protectedApi.register(orderRoutes, { prefix: '/orders' });
         await protectedApi.register(whatsappRoutes, {

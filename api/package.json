@@ -13,12 +13,14 @@
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx --env-file=.env src/db/seed.ts",
     "user:create": "tsx --env-file=.env src/scripts/create-user.ts",
-    "ai:try": "tsx --env-file=.env src/scripts/try-extraction.ts"
+    "ai:try": "tsx --env-file=.env src/scripts/try-extraction.ts",
+    "ai:try-media": "tsx --env-file=.env src/scripts/try-media.ts"
   },
   "dependencies": {
     "@ai-sdk/deepseek": "^3.0.70",
     "@fastify/cors": "^11.3.1",
     "@fastify/helmet": "^13.2.0",
+    "@napi-rs/canvas": "^1.2.1",
     "@t3-oss/env-core": "^0.13.11",
     "ai": "^7.0.148",
     "baileys": "7.0.0-rc14",
@@ -27,6 +29,7 @@
     "fastify-plugin": "^6.0.1",
     "fastify-type-provider-zod": "^7.0.0",
     "p-limit": "^7.3.3",
+    "pdfjs-dist": "^6.5.438",
     "pino": "^10.4.0",
     "postgres": "^3.4.9",
     "qrcode-terminal": "^0.12.0",

@@ -5,8 +5,10 @@ import { createExtractionModel } from '#/config/ai';
 import { env } from '#/config/env';
 import { db, sql } from '#/db/client';
 import { messages } from '#/db/schema';
-import { conversationOf, loadCatalog } from '#/modules/batches/processing';
-import { extractOrder } from '#/modules/extraction/extract-order';
+import { conversationOf, loadCatalog, resolveBranches } from '#/modules/batches/processing';
+import { listBranches } from '#/modules/branches/service';
+import { extractOrders } from '#/modules/extraction/extract-order';
+import type { ConversationEntry } from '#/modules/extraction/prompt';
 
 const { values } = parseArgs({
   options: {
@@ -41,22 +43,42 @@ const buyerRows = await db
 
 console.info(`Modelo: ${input.model} · compradores: ${buyerRows.length}\n`);
 
+function describe(entry: ConversationEntry): string {
+  if (entry.kind === 'text') {
+    return `${entry.body}${entry.quoted ? `  (cita: ${entry.quoted})` : ''}`;
+  }
+  const label = entry.kind === 'image' ? '[imagen]' : `[PDF, ${entry.pages.length} pág.]`;
+  return entry.caption ? `${label} pie: "${entry.caption}"` : label;
+}
+
 for (const { buyerId } of buyerRows) {
-  const { lines } = await conversationOf(input.batch, buyerId);
-  if (lines.length === 0) {
+  const { entries, hasUnprocessedMedia } = await conversationOf(input.batch, buyerId);
+  if (entries.length === 0) {
     continue;
   }
+  const branchList = await listBranches([buyerId]);
+  const branchNames = new Map(branchList.map((branch) => [branch.id, branch.name]));
   const started = Date.now();
-  const items = await extractOrder({ model, catalog, lines });
-  console.info(`── Comprador ${buyerId} (${Date.now() - started} ms)`);
-  for (const line of lines) {
-    console.info(`   ${line.time}  ${line.body}${line.quoted ? `  (cita: ${line.quoted})` : ''}`);
+  const extracted = await extractOrders({ model, catalog, branches: branchList, entries });
+  const orders = resolveBranches(extracted, branchList);
+  console.info(
+    `── Comprador ${buyerId} (${Date.now() - started} ms)${hasUnprocessedMedia ? ' · con media sin procesar' : ''}`,
+  );
+  for (const entry of entries) {
+    console.info(`   msg ${entry.messageId} · ${entry.time}  ${describe(entry)}`);
   }
-  for (const item of items) {
-    const product = item.product_id ? names.get(item.product_id) : '¿NO RECONOCIDO?';
-    console.info(
-      `   → ${item.quantity} ${item.unit} · ${product} · "${item.raw_text}" · ${item.confidence}`,
-    );
+  for (const order of orders) {
+    const branch = order.branch_id ? branchNames.get(order.branch_id) : 'SIN SUCURSAL';
+    console.info(`   ▸ ${branch} · etiqueta: ${order.branch_label ?? '-'}`);
+    if (order.notes) {
+      console.info(`     notas: ${order.notes}`);
+    }
+    for (const item of order.items) {
+      const product = item.product_id ? names.get(item.product_id) : '¿NO RECONOCIDO?';
+      console.info(
+        `     → msg ${item.source_message_id ?? '?'} · ${item.quantity} ${item.unit} · ${product} · "${item.raw_text}" · ${item.confidence}`,
+      );
+    }
   }
   console.info('');
 }

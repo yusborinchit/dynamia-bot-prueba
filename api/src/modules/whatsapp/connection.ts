@@ -88,7 +88,10 @@ export function startWhatsapp(
         return;
       }
       for (const message of messages) {
-        ingestMessage(message, groupJid).catch((error: unknown) => {
+        ingestMessage(message, groupJid, {
+          reuploadRequest: current.updateMediaMessage,
+          logger: baileysLogger,
+        }).catch((error: unknown) => {
           logger.error({ err: error }, 'Failed to store WhatsApp message');
         });
       }

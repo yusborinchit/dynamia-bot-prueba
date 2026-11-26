@@ -1,6 +1,8 @@
+import { MESSAGE_KINDS, UNITS } from '@wsp/contracts';
 import { relations } from 'drizzle-orm';
 import {
   boolean,
+  customType,
   index,
   integer,
   numeric,
@@ -12,11 +14,15 @@ import {
   unique,
 } from 'drizzle-orm/pg-core';
 
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType: () => 'bytea',
+});
+
 const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
 
-export const unitEnum = pgEnum('unit', ['crate', 'bag', 'kg', 'unit', 'bunch', 'dozen']);
+export const unitEnum = pgEnum('unit', UNITS);
 export const confidenceEnum = pgEnum('confidence', ['high', 'medium', 'low']);
-export const messageKindEnum = pgEnum('message_kind', ['text', 'media']);
+export const messageKindEnum = pgEnum('message_kind', MESSAGE_KINDS);
 export const batchStatusEnum = pgEnum('batch_status', ['processing', 'done']);
 export const orderStatusEnum = pgEnum('order_status', [
   'processing',
@@ -81,6 +87,43 @@ export const messages = pgTable(
   (table) => [index().on(table.batchId, table.buyerId)],
 );
 
+export const messageMedia = pgTable('message_media', {
+  id: serial().primaryKey(),
+  messageId: integer()
+    .notNull()
+    .unique()
+    .references(() => messages.id, { onDelete: 'cascade' }),
+  mimeType: text().notNull(),
+  sizeBytes: integer().notNull(),
+  data: bytea().notNull(),
+  createdAt: createdAt(),
+});
+
+export const branches = pgTable(
+  'branches',
+  {
+    id: serial().primaryKey(),
+    buyerId: integer()
+      .notNull()
+      .references(() => buyers.id, { onDelete: 'cascade' }),
+    name: text().notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [unique().on(table.buyerId, table.name)],
+);
+
+export const branchAliases = pgTable(
+  'branch_aliases',
+  {
+    id: serial().primaryKey(),
+    branchId: integer()
+      .notNull()
+      .references(() => branches.id, { onDelete: 'cascade' }),
+    alias: text().notNull(),
+  },
+  (table) => [unique().on(table.branchId, table.alias)],
+);
+
 export const products = pgTable('products', {
   id: serial().primaryKey(),
   name: text().notNull().unique(),
@@ -105,6 +148,9 @@ export const orders = pgTable(
     buyerId: integer()
       .notNull()
       .references(() => buyers.id),
+    branchId: integer().references(() => branches.id, { onDelete: 'set null' }),
+    branchLabel: text(),
+    notes: text(),
     status: orderStatusEnum().notNull().default('processing'),
     hasUnprocessedMedia: boolean().notNull().default(false),
     error: text(),
@@ -112,7 +158,7 @@ export const orders = pgTable(
     approvedBy: integer().references(() => users.id),
     createdAt: createdAt(),
   },
-  (table) => [unique().on(table.batchId, table.buyerId)],
+  (table) => [unique().on(table.batchId, table.buyerId, table.branchId)],
 );
 
 export const orderItems = pgTable('order_items', {
@@ -121,6 +167,7 @@ export const orderItems = pgTable('order_items', {
     .notNull()
     .references(() => orders.id, { onDelete: 'cascade' }),
   productId: integer().references(() => products.id, { onDelete: 'set null' }),
+  sourceMessageId: integer().references(() => messages.id, { onDelete: 'set null' }),
   rawText: text().notNull(),
   quantity: numeric({ precision: 10, scale: 2, mode: 'number' }).notNull(),
   unit: unitEnum().notNull(),
@@ -137,6 +184,7 @@ export const productAliasesRelations = relations(productAliases, ({ one }) => ({
 
 export const ordersRelations = relations(orders, ({ one, many }) => ({
   buyer: one(buyers, { fields: [orders.buyerId], references: [buyers.id] }),
+  branch: one(branches, { fields: [orders.branchId], references: [branches.id] }),
   items: many(orderItems),
 }));
 
@@ -147,4 +195,14 @@ export const orderItemsRelations = relations(orderItems, ({ one }) => ({
 
 export const buyersRelations = relations(buyers, ({ many }) => ({
   orders: many(orders),
+  branches: many(branches),
+}));
+
+export const branchesRelations = relations(branches, ({ one, many }) => ({
+  buyer: one(buyers, { fields: [branches.buyerId], references: [buyers.id] }),
+  aliases: many(branchAliases),
+}));
+
+export const branchAliasesRelations = relations(branchAliases, ({ one }) => ({
+  branch: one(branches, { fields: [branchAliases.branchId], references: [branches.id] }),
 }));

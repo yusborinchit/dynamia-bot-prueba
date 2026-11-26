@@ -1,9 +1,10 @@
-import type { Buyer, BuyerUpdateBody } from '@wsp/contracts';
+import type { Branch, Buyer, BuyerUpdateBody } from '@wsp/contracts';
 import { desc, eq } from 'drizzle-orm';
 import { db } from '#/db/client';
 import { buyers } from '#/db/schema';
 import { toIso } from '#/lib/dates';
 import { notFound } from '#/lib/http-error';
+import { listBranches } from '#/modules/branches/service';
 
 type BuyerRow = typeof buyers.$inferSelect;
 
@@ -11,20 +12,22 @@ export function buyerName(row: Pick<BuyerRow, 'displayName' | 'waName' | 'phone'
   return row.displayName ?? row.waName ?? row.phone ?? 'Sin nombre';
 }
 
-function toBuyer(row: BuyerRow): Buyer {
+function toBuyer(row: BuyerRow, branchList: Branch[]): Buyer {
   return {
     id: row.id,
     name: buyerName(row),
     wa_name: row.waName,
     display_name: row.displayName,
     phone: row.phone,
+    branches: branchList.filter((branch) => branch.buyer_id === row.id),
     created_at: toIso(row.createdAt),
   };
 }
 
 export async function listBuyers(): Promise<Buyer[]> {
   const rows = await db.select().from(buyers).orderBy(desc(buyers.createdAt));
-  return rows.map(toBuyer);
+  const branchList = await listBranches(rows.map((row) => row.id));
+  return rows.map((row) => toBuyer(row, branchList));
 }
 
 export async function updateBuyer(id: number, body: BuyerUpdateBody): Promise<Buyer> {
@@ -34,9 +37,9 @@ export async function updateBuyer(id: number, body: BuyerUpdateBody): Promise<Bu
     .where(eq(buyers.id, id))
     .returning();
   if (!row) {
-    throw notFound('Comprador no encontrado.');
+    throw notFound('Vendedor no encontrado.');
   }
-  return toBuyer(row);
+  return toBuyer(row, await listBranches([row.id]));
 }
 
 export async function upsertBuyer(input: {
