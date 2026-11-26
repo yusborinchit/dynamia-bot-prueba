@@ -7,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from '#/components/ui/table';
+import BuyerBranches from '#/features/buyers/components/buyer-branches';
 import BuyerRenameDialog from '#/features/buyers/components/buyer-rename-dialog';
 import { buyersQueryOptions } from '#/features/buyers/queries/buyers';
 import { formatDateTime } from '#/lib/format-date-time';
@@ -17,7 +18,7 @@ export default function BuyersTable() {
   if (data.length === 0) {
     return (
       <div className="rounded-lg border bg-card px-6 py-12 text-center text-muted-foreground text-sm">
-        Todavía no escribió nadie en el grupo.
+        Todavía no escribió ningún vendedor en el grupo.
       </div>
     );
   }
@@ -29,6 +30,7 @@ export default function BuyersTable() {
           <TableHead>Nombre</TableHead>
           <TableHead>Nombre en WhatsApp</TableHead>
           <TableHead>Teléfono</TableHead>
+          <TableHead>Clientes</TableHead>
           <TableHead>Primer mensaje</TableHead>
           <TableHead className="w-12" />
         </TableRow>
@@ -40,6 +42,9 @@ export default function BuyersTable() {
             <TableCell className="text-muted-foreground">{buyer.wa_name ?? '—'}</TableCell>
             <TableCell className="text-muted-foreground tabular-nums">
               {buyer.phone ?? '—'}
+            </TableCell>
+            <TableCell>
+              <BuyerBranches buyer={buyer} />
             </TableCell>
             <TableCell className="text-muted-foreground">
               {formatDateTime(buyer.created_at)}

@@ -1,11 +1,14 @@
 import type { Unit } from '@wsp/contracts';
 
 export const unitLabels: Record<Unit, string> = {
-  crate: 'Cajón',
-  bag: 'Bolsa',
+  lb: 'Libra',
   kg: 'Kg',
   unit: 'Unidad',
-  bunch: 'Atado',
+  bunch: 'Manojo',
+  tray: 'Bandeja',
+  carton: 'Cartón',
+  crate: 'Caja',
+  bag: 'Bolsa',
   dozen: 'Docena',
 };
 

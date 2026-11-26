@@ -9,7 +9,7 @@ export function useUpdateBuyerMutation() {
   async function handleSuccess() {
     await queryClient.invalidateQueries({ queryKey: buyerKeys.all });
     await queryClient.invalidateQueries({ queryKey: ['orders'] });
-    toast.success('Comprador guardado.');
+    toast.success('Vendedor guardado.');
   }
 
   return useMutation({ mutationFn: updateBuyer, onSuccess: handleSuccess });

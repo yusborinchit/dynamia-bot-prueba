@@ -8,7 +8,7 @@ import { batchesQueryOptions, pendingQueryOptions } from '#/features/batches/que
 function pendingDescription(messages: number, buyers: number): string {
   if (messages === 0) return 'No hay mensajes sin procesar.';
   const messageLabel = messages === 1 ? 'mensaje' : 'mensajes';
-  const buyerLabel = buyers === 1 ? 'comprador' : 'compradores';
+  const buyerLabel = buyers === 1 ? 'vendedor' : 'vendedores';
   return `${messages} ${messageLabel} de ${buyers} ${buyerLabel} sin procesar.`;
 }
 

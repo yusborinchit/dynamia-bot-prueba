@@ -11,5 +11,5 @@ export type AppNavItem = {
 export const appNavItems: AppNavItem[] = [
   { to: '/orders', label: 'Pedidos', icon: ClipboardList },
   { to: '/products', label: 'Productos', icon: Package },
-  { to: '/buyers', label: 'Compradores', icon: Users },
+  { to: '/buyers', label: 'Vendedores', icon: Users },
 ];

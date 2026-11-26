@@ -5,7 +5,7 @@ export default function BuyersTableError({ error, resetErrorBoundary }: Fallback
   return (
     <QueryErrorState
       error={error}
-      message="No pudimos cargar los compradores."
+      message="No pudimos cargar los vendedores."
       onRetry={resetErrorBoundary}
     />
   );

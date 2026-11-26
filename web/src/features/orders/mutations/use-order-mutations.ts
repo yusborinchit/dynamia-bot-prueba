@@ -1,25 +1,35 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { OrderDetail } from '@wsp/contracts';
+import type { OrderDetail, OrderMoveItemsResponse } from '@wsp/contracts';
 import { toast } from '#/components/ui/toast';
-import { approveOrder, retryOrder, updateOrderItems } from '#/features/orders/api/orders';
+import { buyerKeys } from '#/features/buyers/queries/buyers';
+import {
+  approveOrder,
+  moveOrderItems,
+  retryOrder,
+  setOrderBranch,
+  updateOrderItems,
+} from '#/features/orders/api/orders';
 import { orderKeys } from '#/features/orders/queries/orders';
 import { productKeys } from '#/features/products/queries/products';
 
-function useOrderCacheUpdate() {
+function useRefreshOrders() {
   const queryClient = useQueryClient();
 
-  return async function update(order: OrderDetail) {
-    queryClient.setQueryData(orderKeys.detail(order.id), order);
-    await queryClient.invalidateQueries({ queryKey: [...orderKeys.all, 'list'] });
+  return async function refresh() {
+    await queryClient.invalidateQueries({ queryKey: orderKeys.all });
   };
+}
+
+function showError(error: Error) {
+  toast.error(error.message);
 }
 
 export function useSaveOrderItemsMutation() {
   const queryClient = useQueryClient();
-  const update = useOrderCacheUpdate();
+  const refresh = useRefreshOrders();
 
-  async function handleSuccess(order: OrderDetail) {
-    await update(order);
+  async function handleSuccess() {
+    await refresh();
     await queryClient.invalidateQueries({ queryKey: productKeys.all });
   }
 
@@ -27,22 +37,53 @@ export function useSaveOrderItemsMutation() {
 }
 
 export function useApproveOrderMutation() {
-  const update = useOrderCacheUpdate();
+  const refresh = useRefreshOrders();
 
   async function handleSuccess(order: OrderDetail) {
-    await update(order);
-    toast.success(`Pedido de ${order.buyer.name} aprobado.`);
+    await refresh();
+    toast.success(`Pedido de ${order.branch?.name ?? 'cliente sin identificar'} aprobado.`);
   }
 
   return useMutation({ mutationFn: approveOrder, onSuccess: handleSuccess });
 }
 
 export function useRetryOrderMutation() {
-  const update = useOrderCacheUpdate();
+  const refresh = useRefreshOrders();
 
-  function handleError(error: Error) {
-    toast.error(error.message);
+  return useMutation({ mutationFn: retryOrder, onSuccess: refresh, onError: showError });
+}
+
+export function useSetOrderBranchMutation() {
+  const queryClient = useQueryClient();
+  const refresh = useRefreshOrders();
+
+  async function handleSuccess(order: OrderDetail, variables: { id: number }) {
+    await refresh();
+    await queryClient.invalidateQueries({ queryKey: buyerKeys.all });
+    if (order.id !== variables.id) {
+      toast.success('Ese cliente ya tenía un pedido en esta tanda: se unieron.');
+    }
   }
 
-  return useMutation({ mutationFn: retryOrder, onSuccess: update, onError: handleError });
+  return useMutation({
+    mutationFn: setOrderBranch,
+    onSuccess: handleSuccess,
+    onError: showError,
+  });
+}
+
+export function useMoveOrderItemsMutation() {
+  const refresh = useRefreshOrders();
+
+  async function handleSuccess(result: OrderMoveItemsResponse) {
+    await refresh();
+    const destination = result.target.branch?.name ?? 'un pedido aparte, sin cliente';
+    toast.success(`Producto movido a ${destination}.`);
+  }
+
+  return useMutation({
+    mutationFn: moveOrderItems,
+    onSuccess: handleSuccess,
+    onError: showError,
+  });
 }

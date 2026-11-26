@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import OrderCard from '#/features/orders/components/order-card';
+import OrdersSellerGroup from '#/features/orders/components/orders-seller-group';
 import OrdersViewTabs from '#/features/orders/components/orders-view-tabs';
 import { groupOrdersByDay } from '#/features/orders/lib/group-orders-by-day';
 import { type OrderView, ordersInView } from '#/features/orders/lib/order-views';
@@ -36,15 +36,13 @@ export default function OrdersBoard({ view, onViewChange }: Props) {
       )}
 
       {groups.map((group) => (
-        <section key={group.key} className="flex flex-col gap-4">
+        <section key={group.key} className="flex flex-col gap-6">
           <h2 className="font-semibold text-muted-foreground text-sm first-letter:uppercase">
             {group.label}
           </h2>
-          <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
-            {group.orders.map((order) => (
-              <OrderCard key={order.id} order={order} />
-            ))}
-          </div>
+          {group.sellers.map((sellerGroup) => (
+            <OrdersSellerGroup key={sellerGroup.key} group={sellerGroup} />
+          ))}
         </section>
       ))}
     </div>

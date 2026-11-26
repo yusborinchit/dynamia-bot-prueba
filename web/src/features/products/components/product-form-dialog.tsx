@@ -75,7 +75,7 @@ export default function ProductFormDialog({ product, trigger }: Props) {
         <div className="flex flex-col gap-2">
           <DialogTitle>{product ? 'Editar producto' : 'Nuevo producto'}</DialogTitle>
           <DialogDescription>
-            Los alias son otras formas en que los compradores nombran el producto.
+            Los alias son otras formas en que los vendedores y sus clientes nombran el producto.
           </DialogDescription>
         </div>
 

@@ -1,9 +1,16 @@
 import type { OrderStatus, OrderSummary } from '@wsp/contracts';
 
+export type OrderSellerGroup = {
+  key: string;
+  batchId: number;
+  seller: OrderSummary['buyer'];
+  orders: OrderSummary[];
+};
+
 export type OrderDayGroup = {
   key: string;
   label: string;
-  orders: OrderSummary[];
+  sellers: OrderSellerGroup[];
 };
 
 const dayKeyFormat = new Intl.DateTimeFormat('en-CA', {
@@ -40,16 +47,32 @@ function compareOrders(a: OrderSummary, b: OrderSummary): number {
   return statusRank[a.status] - statusRank[b.status] || b.created_at.localeCompare(a.created_at);
 }
 
+function groupBySeller(orders: OrderSummary[]): OrderSellerGroup[] {
+  const sellers = new Map<string, OrderSellerGroup>();
+  for (const order of [...orders].sort(compareOrders)) {
+    const key = `${order.batch_id}-${order.buyer.id}`;
+    const group = sellers.get(key) ?? {
+      key,
+      batchId: order.batch_id,
+      seller: order.buyer,
+      orders: [],
+    };
+    group.orders.push(order);
+    sellers.set(key, group);
+  }
+  return [...sellers.values()];
+}
+
 export function groupOrdersByDay(orders: OrderSummary[], today = new Date()): OrderDayGroup[] {
-  const groups = new Map<string, OrderDayGroup>();
+  const days = new Map<string, { key: string; label: string; orders: OrderSummary[] }>();
   for (const order of orders) {
     const createdAt = new Date(order.created_at);
     const key = dayKey(createdAt);
-    const group = groups.get(key) ?? { key, label: dayLabel(createdAt, today), orders: [] };
-    group.orders.push(order);
-    groups.set(key, group);
+    const day = days.get(key) ?? { key, label: dayLabel(createdAt, today), orders: [] };
+    day.orders.push(order);
+    days.set(key, day);
   }
-  return [...groups.values()]
+  return [...days.values()]
     .sort((a, b) => b.key.localeCompare(a.key))
-    .map((group) => ({ ...group, orders: group.orders.sort(compareOrders) }));
+    .map((day) => ({ key: day.key, label: day.label, sellers: groupBySeller(day.orders) }));
 }

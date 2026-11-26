@@ -49,7 +49,7 @@ export default function BuyerRenameDialog({ buyer }: Props) {
       </DialogTrigger>
       <DialogContent>
         <div className="flex flex-col gap-2">
-          <DialogTitle>Nombre del comprador</DialogTitle>
+          <DialogTitle>Nombre del vendedor</DialogTitle>
           <DialogDescription>
             En WhatsApp figura como "{buyer.wa_name ?? 'sin nombre'}". Dejalo vacío para usar ese
             nombre.

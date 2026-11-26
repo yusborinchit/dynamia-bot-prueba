@@ -24,7 +24,7 @@ function OrdersPage() {
     <div className="flex flex-col gap-8 p-6">
       <PageHeader
         title="Pedidos"
-        description="Lo que pidió cada comprador en el grupo, para revisar y aprobar."
+        description="Los pedidos de cada cliente, armados con lo que mandó cada vendedor al grupo. Revisalos y aprobalos."
         actions={<BatchesProcessButton />}
       />
       <QueryBoundary fallback={<OrdersBoardSkeleton />} errorFallback={OrdersBoardError}>

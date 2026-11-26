@@ -13,7 +13,7 @@ function BuyersPage() {
   return (
     <div className="flex flex-col gap-8 p-6">
       <PageHeader
-        title="Compradores"
+        title="Vendedores"
         description="Se crean solos la primera vez que alguien escribe en el grupo."
       />
       <QueryBoundary fallback={<TableSkeleton columns={5} />} errorFallback={BuyersTableError}>

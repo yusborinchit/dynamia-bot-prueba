@@ -15,7 +15,7 @@ import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
 import { Route as AuthedBuyersRouteImport } from './routes/_authed/buyers'
 import { Route as AuthedProductsRouteImport } from './routes/_authed/products'
 import { Route as AuthedOrdersIndexRouteImport } from './routes/_authed/orders/index'
-import { Route as AuthedOrdersOrderIdRouteImport } from './routes/_authed/orders/$orderId'
+import { Route as AuthedBatchesBatchIdSellersSellerIdRouteImport } from './routes/_authed/batches/$batchId/sellers/$sellerId'
 
 const AuthedRoute = AuthedRouteImport.update({
   id: '/_authed',
@@ -46,27 +46,28 @@ const AuthedOrdersIndexRoute = AuthedOrdersIndexRouteImport.update({
   path: '/orders/',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedOrdersOrderIdRoute = AuthedOrdersOrderIdRouteImport.update({
-  id: '/orders/$orderId',
-  path: '/orders/$orderId',
-  getParentRoute: () => AuthedRoute,
-} as any)
+const AuthedBatchesBatchIdSellersSellerIdRoute =
+  AuthedBatchesBatchIdSellersSellerIdRouteImport.update({
+    id: '/batches/$batchId/sellers/$sellerId',
+    path: '/batches/$batchId/sellers/$sellerId',
+    getParentRoute: () => AuthedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthedIndexRoute
   '/login': typeof LoginRoute
   '/buyers': typeof AuthedBuyersRoute
   '/products': typeof AuthedProductsRoute
-  '/orders/$orderId': typeof AuthedOrdersOrderIdRoute
   '/orders/': typeof AuthedOrdersIndexRoute
+  '/batches/$batchId/sellers/$sellerId': typeof AuthedBatchesBatchIdSellersSellerIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/buyers': typeof AuthedBuyersRoute
   '/products': typeof AuthedProductsRoute
   '/': typeof AuthedIndexRoute
-  '/orders/$orderId': typeof AuthedOrdersOrderIdRoute
   '/orders': typeof AuthedOrdersIndexRoute
+  '/batches/$batchId/sellers/$sellerId': typeof AuthedBatchesBatchIdSellersSellerIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -75,15 +76,26 @@ export interface FileRoutesById {
   '/_authed/buyers': typeof AuthedBuyersRoute
   '/_authed/products': typeof AuthedProductsRoute
   '/_authed/': typeof AuthedIndexRoute
-  '/_authed/orders/$orderId': typeof AuthedOrdersOrderIdRoute
   '/_authed/orders/': typeof AuthedOrdersIndexRoute
+  '/_authed/batches/$batchId/sellers/$sellerId': typeof AuthedBatchesBatchIdSellersSellerIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/login' | '/buyers' | '/products' | '/orders/$orderId' | '/orders/'
+    | '/'
+    | '/login'
+    | '/buyers'
+    | '/products'
+    | '/orders/'
+    | '/batches/$batchId/sellers/$sellerId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/buyers' | '/products' | '/' | '/orders/$orderId' | '/orders'
+  to:
+    | '/login'
+    | '/buyers'
+    | '/products'
+    | '/'
+    | '/orders'
+    | '/batches/$batchId/sellers/$sellerId'
   id:
     | '__root__'
     | '/_authed'
@@ -91,8 +103,8 @@ export interface FileRouteTypes {
     | '/_authed/buyers'
     | '/_authed/products'
     | '/_authed/'
-    | '/_authed/orders/$orderId'
     | '/_authed/orders/'
+    | '/_authed/batches/$batchId/sellers/$sellerId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -144,11 +156,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedOrdersIndexRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/orders/$orderId': {
-      id: '/_authed/orders/$orderId'
-      path: '/orders/$orderId'
-      fullPath: '/orders/$orderId'
-      preLoaderRoute: typeof AuthedOrdersOrderIdRouteImport
+    '/_authed/batches/$batchId/sellers/$sellerId': {
+      id: '/_authed/batches/$batchId/sellers/$sellerId'
+      path: '/batches/$batchId/sellers/$sellerId'
+      fullPath: '/batches/$batchId/sellers/$sellerId'
+      preLoaderRoute: typeof AuthedBatchesBatchIdSellersSellerIdRouteImport
       parentRoute: typeof AuthedRoute
     }
   }
@@ -158,16 +170,17 @@ interface AuthedRouteChildren {
   AuthedBuyersRoute: typeof AuthedBuyersRoute
   AuthedProductsRoute: typeof AuthedProductsRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
-  AuthedOrdersOrderIdRoute: typeof AuthedOrdersOrderIdRoute
   AuthedOrdersIndexRoute: typeof AuthedOrdersIndexRoute
+  AuthedBatchesBatchIdSellersSellerIdRoute: typeof AuthedBatchesBatchIdSellersSellerIdRoute
 }
 
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedBuyersRoute: AuthedBuyersRoute,
   AuthedProductsRoute: AuthedProductsRoute,
   AuthedIndexRoute: AuthedIndexRoute,
-  AuthedOrdersOrderIdRoute: AuthedOrdersOrderIdRoute,
   AuthedOrdersIndexRoute: AuthedOrdersIndexRoute,
+  AuthedBatchesBatchIdSellersSellerIdRoute:
+    AuthedBatchesBatchIdSellersSellerIdRoute,
 }
 
 const AuthedRouteWithChildren =
