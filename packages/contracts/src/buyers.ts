@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { branchSchema } from './branches';
 import { timestampSchema } from './common';
 
 export const buyerSchema = z.object({
@@ -7,6 +8,7 @@ export const buyerSchema = z.object({
   wa_name: z.string().nullable(),
   display_name: z.string().nullable(),
   phone: z.string().nullable(),
+  branches: z.array(branchSchema),
   created_at: timestampSchema,
 });
 

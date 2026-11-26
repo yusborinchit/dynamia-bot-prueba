@@ -1,6 +1,18 @@
 import { z } from 'zod';
 
-export const unitSchema = z.enum(['crate', 'bag', 'kg', 'unit', 'bunch', 'dozen']);
+export const UNITS = [
+  'lb',
+  'kg',
+  'unit',
+  'bunch',
+  'tray',
+  'carton',
+  'crate',
+  'bag',
+  'dozen',
+] as const;
+
+export const unitSchema = z.enum(UNITS);
 
 export const productSchema = z.object({
   id: z.number().int(),
