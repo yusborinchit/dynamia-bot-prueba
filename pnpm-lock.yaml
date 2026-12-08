@@ -36,8 +36,8 @@ importers:
         specifier: ^7.0.148
         version: 7.0.148(zod@4.6.7)
       baileys:
-        specifier: 7.0.0-rc14
-        version: 7.0.0-rc14(sharp@0.35.5(@types/node@26.6.5))
+        specifier: 7.1.1
+        version: 7.1.1(sharp@0.35.5(@types/node@26.6.5))
       drizzle-orm:
         specifier: ^0.45.4
         version: 0.45.4(postgres@3.4.9)
@@ -2045,6 +2045,10 @@ packages:
       oxc-transform-react:
         optional: true
 
+  '@whiskeysockets/baileys-core@0.6.0':
+    resolution: {integrity: sha512-vwbKQev3e6WhUSzpCvA8oe+t1+/BQ1apWtFFVQt31NJveorjv/Fi8e03bqhTFXxgivTeUb/rBunICxBmV4Z+OQ==}
+    engines: {node: '>=20.0.0'}
+
   '@workflow/serde@4.1.0':
     resolution: {integrity: sha512-pav4F2BoirECWR7Nf1TKt+2eETcBj7jj4cBefQ8VXQCA6NPkaKeLfj/zMgi+3zYV5ZIBT4GuUiphsj0/b9hPQQ==}
 
@@ -2097,20 +2101,25 @@ packages:
   babel-dead-code-elimination@1.0.12:
     resolution: {integrity: sha512-GERT7L2TiYcYDtYk1IpD+ASAYXjKbLTDPhBtYj7X1NuRMDTMtAx9kyBenub1Ev41lo91OHCKdmP+egTDmfQ7Ig==}
 
-  baileys@7.0.0-rc14:
-    resolution: {integrity: sha512-pewtrljhWx5JTUBvvkXZz1fL3JPiwzjBsnhx/DWf2LWBx1cZNH7J/sF22xDehba5mySWUQU4a1Pwt7lWARUxaA==}
+  baileys@7.1.1:
+    resolution: {integrity: sha512-oN/OY4A/n9Yd2LiGuOxZuI38pR8IRKmLTUY30vYclRZI/13Pf1PU6oerz/6wO7tg3ddNvEaYkFNgbF130/RKIQ==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       audio-decode: ^2.1.3
+      better-sqlite3: ^11.0.0 || ^12.11.1
       jimp: ^1.6.1
-      link-preview-js: ^3.0.0
+      link-preview-js: ^3.0.0 || ^4.0.4
       sharp: '*'
     peerDependenciesMeta:
       audio-decode:
         optional: true
+      better-sqlite3:
+        optional: true
       jimp:
         optional: true
       link-preview-js:
+        optional: true
+      sharp:
         optional: true
 
   baseline-browser-mapping@2.11.31:
@@ -2183,9 +2192,6 @@ packages:
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
-
-  curve25519-js@0.0.4:
-    resolution: {integrity: sha512-axn2UMEnkhyDUPWOwVKBMVIzSQy2ejH2xRGy1wq81dqRwApXfIzfbE3hIX0ZRFBIihf/KDqK158DLwESu4AK1w==}
 
   dateformat@4.6.3:
     resolution: {integrity: sha512-2P0p0pFGzHS5EMnhdxQi7aJN+iMheud0UhG4dlE1DLAlvL8JHjJJTX/CSm4JXwV0Ka5nGk3zC5mcb5bUQUxxMA==}
@@ -2342,9 +2348,6 @@ packages:
     resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
     engines: {node: '>=6'}
 
-  eventemitter3@5.0.4:
-    resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
-
   eventsource-parser@3.1.1:
     resolution: {integrity: sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==}
     engines: {node: '>=18.0.0'}
@@ -2498,8 +2501,9 @@ packages:
     resolution: {integrity: sha512-4+B63kyZt+Y8snQiUGydK1vgY9xYQJZEh9K/nIAIEts+gYJzy1EiAw3BbK8xpWRuWUpN70SNCMjqRGTm75xxIA==}
     engines: {node: '>=22'}
 
-  libsignal@6.0.0:
-    resolution: {integrity: sha512-d/5V3YFtDljbFMufz4ncyUYGYhJl+vzAe+c2EFFBQ6bz1h8Q3IOMEGXYMzlibU60I+e8GagMMpji18iez3P1hA==}
+  libsignal@7.0.0:
+    resolution: {integrity: sha512-AdRhIlLYwMGWog+p6bt1nbQ8eOVheyjSJXn8k0yOixq9sKHfBCg/FmMEqHe+5lvjM+IACYOtb3vJ57Fjnsb/lQ==}
+    engines: {node: '>=20.0.0'}
 
   light-my-request@6.8.0:
     resolution: {integrity: sha512-5Q8PjoSEdtGIB8fikZsTem5vgRo4F2mR6vUKTDW/H1g6MtAt8e3duQbg/QxL5yzg6BZhor2KOUm3hhWMWLTZwg==}
@@ -2736,14 +2740,6 @@ packages:
     resolution: {integrity: sha512-SKgVvDU5TNIxQ4r30U75BNLC6a+6GOEjngrk/ysM5+Zu3oJuk1SC5ApzIzY/7PjCEjoVPMWJ0zho/4QUiEB7TQ==}
     engines: {node: '>=20'}
 
-  p-queue@9.3.5:
-    resolution: {integrity: sha512-Lki/zhXFVmDhesBUn/yHRLW9Bte7mE7xoFHzTR8sIomV7a2z+LxYAPkGvdfidNiu4fKSfjtawixxSHcZci5QcQ==}
-    engines: {node: '>=20'}
-
-  p-timeout@7.0.2:
-    resolution: {integrity: sha512-prbX4Z3YszrFNgH+MW5Zoeq3baXrMtP/MQnFeET90UB/GtGcGDQ5Usg9OCy6ETjTTntOw1SL2z9fMPUppN3Guw==}
-    engines: {node: '>=20'}
-
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
 
@@ -2823,6 +2819,10 @@ packages:
   protobufjs@7.6.6:
     resolution: {integrity: sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==}
     engines: {node: '>=12.0.0'}
+
+  protococktail@2.1057788672.0:
+    resolution: {integrity: sha512-6R65GDGBfcvAEDzN9i8BAgXuqijuaA172dnjloukuwr3IhnBZagc/5MMolY6kgnzq8PdcTNqZtJcu5LChQFWlQ==}
+    engines: {node: '>=20.0.0'}
 
   pump@3.0.4:
     resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
@@ -3223,9 +3223,6 @@ packages:
 
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
-
-  whatsapp-rust-bridge@0.5.4:
-    resolution: {integrity: sha512-yYO1qSs0Fe7tGtnxOFHomocUD6IZtoAgmA4oDFyGIRZ67D3QZk3w7swA6XXFXNQngiyrg2k7tul6IrM3eUFh7A==}
 
   win-guid@0.2.1:
     resolution: {integrity: sha512-gEIQU4mkgl2OPeoNrWflcJFJ3Ae2BPd4eCsHHA/XikslkIVms/nHhvnvzIZV7VLmBvtFlDOzLt9rrZT+n6D67A==}
@@ -3760,7 +3757,8 @@ snapshots:
 
   '@hapi/hoek@9.3.0': {}
 
-  '@img/colour@1.1.0': {}
+  '@img/colour@1.1.0':
+    optional: true
 
   '@img/sharp-darwin-arm64@0.35.5':
     optionalDependencies:
@@ -4611,6 +4609,8 @@ snapshots:
       '@rolldown/pluginutils': 1.0.1
       vite: 8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
+  '@whiskeysockets/baileys-core@0.6.0': {}
+
   '@workflow/serde@4.1.0': {}
 
   abstract-logging@2.0.1: {}
@@ -4663,20 +4663,21 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  baileys@7.0.0-rc14(sharp@0.35.5(@types/node@26.6.5)):
+  baileys@7.1.1(sharp@0.35.5(@types/node@26.6.5)):
     dependencies:
       '@cacheable/node-cache': 1.7.6
       '@hapi/boom': 9.1.4
+      '@whiskeysockets/baileys-core': 0.6.0
       async-mutex: 0.5.0
-      libsignal: 6.0.0
+      libsignal: 7.0.0
+      long: 5.3.2
       lru-cache: 11.5.3
       music-metadata: 11.16.1
-      p-queue: 9.3.5
       pino: 9.14.0
-      protobufjs: 7.6.6
-      sharp: 0.35.5(@types/node@26.6.5)
-      whatsapp-rust-bridge: 0.5.4
+      protococktail: 2.1057788672.0
       ws: 8.22.0
+    optionalDependencies:
+      sharp: 0.35.5(@types/node@26.6.5)
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -4738,8 +4739,6 @@ snapshots:
   cookie@2.0.1: {}
 
   csstype@3.2.3: {}
-
-  curve25519-js@0.0.4: {}
 
   dateformat@4.6.3: {}
 
@@ -4861,8 +4860,6 @@ snapshots:
       '@esbuild/win32-x64': 0.28.2
 
   escalade@3.2.0: {}
-
-  eventemitter3@5.0.4: {}
 
   eventsource-parser@3.1.1: {}
 
@@ -5011,10 +5008,9 @@ snapshots:
 
   ky@2.2.0: {}
 
-  libsignal@6.0.0:
+  libsignal@7.0.0:
     dependencies:
-      curve25519-js: 0.0.4
-      protobufjs: 7.6.6
+      '@whiskeysockets/baileys-core': 0.6.0
 
   light-my-request@6.8.0:
     dependencies:
@@ -5199,13 +5195,6 @@ snapshots:
     dependencies:
       yocto-queue: 1.2.2
 
-  p-queue@9.3.5:
-    dependencies:
-      eventemitter3: 5.0.4
-      p-timeout: 7.0.2
-
-  p-timeout@7.0.2: {}
-
   pathe@2.0.3: {}
 
   pdfjs-dist@6.5.438:
@@ -5312,6 +5301,11 @@ snapshots:
       '@protobufjs/utf8': 1.1.2
       '@types/node': 26.6.5
       long: 5.3.2
+
+  protococktail@2.1057788672.0:
+    dependencies:
+      long: 5.3.2
+      protobufjs: 7.6.6
 
   pump@3.0.4:
     dependencies:
@@ -5491,6 +5485,7 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
       '@types/node': 26.6.5
+    optional: true
 
   sonic-boom@4.2.1:
     dependencies:
@@ -5693,8 +5688,6 @@ snapshots:
       yaml: 2.9.1
 
   webpack-virtual-modules@0.6.2: {}
-
-  whatsapp-rust-bridge@0.5.4: {}
 
   win-guid@0.2.1: {}
 

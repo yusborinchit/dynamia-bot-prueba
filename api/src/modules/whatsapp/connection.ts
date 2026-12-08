@@ -2,6 +2,7 @@ import type { ConnectionStatus, WhatsappGroup } from '@wsp/contracts';
 import makeWASocket, {
   Browsers,
   DisconnectReason,
+  fetchLatestWaWebVersion,
   makeCacheableSignalKeyStore,
   type WASocket,
 } from 'baileys';
@@ -40,7 +41,9 @@ export function startWhatsapp(
 
   async function connect(): Promise<void> {
     const { state, saveCreds } = await loadAuthState();
+    const { version } = await fetchLatestWaWebVersion();
     const current = makeWASocket({
+      version,
       auth: {
         creds: state.creds,
         keys: makeCacheableSignalKeyStore(state.keys, baileysLogger),
